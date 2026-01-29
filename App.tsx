@@ -1,13 +1,23 @@
-import { ScreenContent } from 'components/ScreenContent';
-import { StatusBar } from 'expo-status-bar';
-
 import './global.css';
+import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { DefenderProvider } from 'pages/Scoreboard/contexts/DefenderContext';
+import Scorer from 'pages/Scoreboard/Scorer';
+import { PlayerQueueProvider } from './pages/Scoreboard/contexts/PlayerQueueContext';
 
 export default function App() {
   return (
-    <>
-      <ScreenContent title="Home" path="App.tsx"></ScreenContent>
-      <StatusBar style="auto" />
-    </>
+    <NavigationContainer>
+      <SafeAreaView style={{ flex: 1 }}>
+        <DefenderProvider>
+          <PlayerQueueProvider>
+            <View className="h-full w-full flex-1">
+              <Scorer />
+            </View>
+          </PlayerQueueProvider>
+        </DefenderProvider>
+      </SafeAreaView>
+    </NavigationContainer>
   );
 }
