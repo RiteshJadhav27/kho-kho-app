@@ -1,16 +1,13 @@
 import { View, Text, Pressable } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { useDefender } from './contexts/DefenderContext';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 interface BatchesProps {
-  value: number; // Batch number (1, 2, 3...)
+  value: number;
+  onAddDefenser: (batchNumber: number) => void; // ✅ NEW CALLBACK PROP
 }
 
-function Batches({ value }: BatchesProps) {
-  const navigation = useNavigation<NativeStackNavigationProp<any>>();
+function Batches({ value, onAddDefenser }: BatchesProps) {
   const { getBatchPlayers } = useDefender();
-
   const batchPlayers = getBatchPlayers(value);
   const hasPlayers = batchPlayers.length === 3;
   const buttonText = hasPlayers ? 'EDIT' : 'ADD DEF';
@@ -22,7 +19,7 @@ function Batches({ value }: BatchesProps) {
         <Text className="" style={{ fontSize: 12 }}>
           Batch {value}
         </Text>
-        <Pressable onPress={() => navigation.navigate('AddDefenser', { batchNumber: value })}>
+        <Pressable onPress={() => onAddDefenser(value)}>
           <Text className="text-[#425AE4]" style={{ fontSize: 12 }}>
             ({buttonText})
           </Text>
@@ -35,7 +32,7 @@ function Batches({ value }: BatchesProps) {
           ? // Show 3 players
             batchPlayers.map((playerNum, index) => (
               <View
-                key={`${value}-${playerNum}-${index}`} // Stable key
+                key={`${value}-${playerNum}-${index}`}
                 className="flex flex-1 items-center justify-center rounded-2xl bg-blue-200">
                 <Text className="text-sm font-bold">{playerNum}</Text>
               </View>

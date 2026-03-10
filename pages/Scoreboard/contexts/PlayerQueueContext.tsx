@@ -36,8 +36,8 @@ export function PlayerQueueProvider({ children }: { children: ReactNode }) {
       createdAt: Date.now(),
       playerNum,
       outTime,
-      wicketType: HOW_OUT_OPTIONS[0],
-      attacker: ATTACKER_OPTIONS[0],
+      wicketType: '',
+      attacker: '',
       submitted: false,
     };
     setQueue((prev) => [...prev, newItem]);

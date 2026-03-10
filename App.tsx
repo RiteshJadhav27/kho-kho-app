@@ -2,8 +2,8 @@ import './global.css';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
+import HomeScreen from './pages/HomeScreen'; // 🔥 CHANGE THIS LINE ONLY
 import { DefenderProvider } from 'pages/Scoreboard/contexts/DefenderContext';
-import Scorer from 'pages/Scoreboard/Scorer';
 import { PlayerQueueProvider } from './pages/Scoreboard/contexts/PlayerQueueContext';
 
 export default function App() {
@@ -13,7 +13,7 @@ export default function App() {
         <DefenderProvider>
           <PlayerQueueProvider>
             <View className="h-full w-full flex-1">
-              <Scorer />
+              <HomeScreen /> {/* 🔥 HomeScreen instead of Scorer */}
             </View>
           </PlayerQueueProvider>
         </DefenderProvider>

@@ -9,20 +9,36 @@ function chunk3<T>(arr: T[]) {
   return out;
 }
 
-function PlayerBox({ item, onOpen }: { item: QueueItem | null; onOpen: () => void }) {
+function PlayerBox({ item, onOpen }) {
   const isEmpty = !item;
+
+  const isMarked = !!item && !!item.wicketType && !!item.attacker && item.submitted;
+
   return (
     <TouchableOpacity
-      className="flex h-20 w-20 items-center justify-center rounded border-2 border-gray-400"
       activeOpacity={0.8}
       disabled={isEmpty}
-      onPress={onOpen}>
-      <Text className="text-lg font-bold">{isEmpty ? '-' : item.playerNum}</Text>
+      onPress={onOpen}
+      className={`flex h-20 w-20 items-center justify-center rounded border-2 ${
+        isEmpty
+          ? 'border-gray-400 bg-transparent'
+          : isMarked
+            ? 'border-red-600 bg-red-50'
+            : 'border-gray-500'
+      }`}>
+      <Text className={`text-lg font-bold ${isMarked ? 'text-red-800' : 'text-black'}`}>
+        {isEmpty ? '-' : item.playerNum}
+      </Text>
+
       <View className="h-4">
         <Text className="font-mono" style={{ fontSize: 10 }}>
           {isEmpty ? '00:00' : item.outTime}
         </Text>
       </View>
+
+      {!isEmpty && isMarked ? (
+        <View className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-600" />
+      ) : null}
     </TouchableOpacity>
   );
 }
