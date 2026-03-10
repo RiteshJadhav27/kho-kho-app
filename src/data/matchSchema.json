@@ -1,0 +1,69 @@
+{
+  "_readme": "Canonical Firestore document shape for kho_kho_matches collection",
+  "_collection": "kho_kho_matches",
+  "_document_name_format": "{YYYY-MM-DD}_{HH-MM}_{TeamA}_vs_{TeamB}",
+  "_document_name_example": "2024-06-15_14-30_Lions_FC_vs_Tigers_XI",
+
+  "matchId":        "match_1718452200000_ab3f",
+  "matchDateTime":  "2024-06-15_14-30_Lions_FC_vs_Tigers_XI",
+  "createdAt":      "2024-06-15T09:00:00.000Z",
+  "confirmedAt":    "2024-06-15T14:28:00.000Z",
+  "status":         "Active",
+  "startInning":    1,
+  "startTurn":      1,
+
+  "teams": {
+    "teamA": "Lions FC",
+    "teamB": "Tigers XI"
+  },
+
+  "matchDetails": {
+    "ageGroup":    "U17",
+    "matchTiming": "7min",
+    "gender":      "Male",
+    "venue":       "Shivaji Stadium, Pune"
+  },
+
+  "toss": {
+    "tossWonBy":     "Lions FC",
+    "captainChoice": "Attack",
+    "confirmedAt":   "2024-06-15T14:25:00.000Z"
+  },
+
+  "substitutes": {
+    "teamA": [
+      { "playerId": 1,  "playerName": "Arjun Patil",     "isSubstitute": false },
+      { "playerId": 2,  "playerName": "Rohan Desai",     "isSubstitute": false },
+      { "playerId": 3,  "playerName": "Vikas More",      "isSubstitute": true  },
+      { "playerId": 4,  "playerName": "Sanjay Kumar",    "isSubstitute": false },
+      { "playerId": 5,  "playerName": "Amit Singh",      "isSubstitute": true  },
+      { "playerId": 6,  "playerName": "Rahul Shinde",    "isSubstitute": false },
+      { "playerId": 7,  "playerName": "Deepak Jadhav",   "isSubstitute": true  },
+      { "playerId": 8,  "playerName": "Kiran Waghmare",  "isSubstitute": false },
+      { "playerId": 9,  "playerName": "Suresh Pawar",    "isSubstitute": true  },
+      { "playerId": 10, "playerName": "Nitin Gaikwad",   "isSubstitute": false },
+      { "playerId": 11, "playerName": "Manoj Bhosale",   "isSubstitute": true  },
+      { "playerId": 12, "playerName": "Ravi Chavan",     "isSubstitute": false },
+      { "playerId": 13, "playerName": "Sachin Nalawade", "isSubstitute": false },
+      { "playerId": 14, "playerName": "Prashant Mane",   "isSubstitute": true  },
+      { "playerId": 15, "playerName": "Vishal Kadam",    "isSubstitute": false }
+    ],
+    "teamB": [
+      { "playerId": 1,  "playerName": "Akash Thakur",    "isSubstitute": false },
+      { "playerId": 2,  "playerName": "Yash Sharma",     "isSubstitute": true  },
+      { "playerId": 3,  "playerName": "Devendra Kale",   "isSubstitute": false },
+      { "playerId": 4,  "playerName": "Prasad Joshi",    "isSubstitute": true  },
+      { "playerId": 5,  "playerName": "Ganesh Salvi",    "isSubstitute": false },
+      { "playerId": 6,  "playerName": "Anil Surve",      "isSubstitute": true  },
+      { "playerId": 7,  "playerName": "Santosh Bagal",   "isSubstitute": false },
+      { "playerId": 8,  "playerName": "Vijay Lokhande",  "isSubstitute": false },
+      { "playerId": 9,  "playerName": "Hemant Kulkarni", "isSubstitute": true  },
+      { "playerId": 10, "playerName": "Ramesh Gavhane",  "isSubstitute": false },
+      { "playerId": 11, "playerName": "Sunil Sawant",    "isSubstitute": true  },
+      { "playerId": 12, "playerName": "Pravin Tawade",   "isSubstitute": false },
+      { "playerId": 13, "playerName": "Dilip Hirave",    "isSubstitute": false },
+      { "playerId": 14, "playerName": "Mahesh Londhe",   "isSubstitute": true  },
+      { "playerId": 15, "playerName": "Yogesh Shirke",   "isSubstitute": false }
+    ]
+  }
+}

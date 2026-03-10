@@ -9,9 +9,13 @@
     "experiments": {
       "tsconfigPaths": true
     },
+<<<<<<< HEAD
     "plugins": [
       "expo-router"
     ],
+=======
+    "plugins": [],
+>>>>>>> f91b261c5f64c01f43e48a0dc539736b7fc36168
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -27,9 +31,15 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.ritesh.khokho",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "1d3bf21e-7b57-45b5-a5c8-ed8ef141341e"
       }
     }
   }
